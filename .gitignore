@@ -1,0 +1,7 @@
+.DS_Store
+Thumbs.db
+.vscode/
+
+# Test-output van setup.sh (genereert maps op basis van domeinnaam)
+*.nl/
+*.com/

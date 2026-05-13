@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+
+  <title>Privacy, [NAAM]</title>
+  <meta name="description" content="Privacy-statement voor [DOMEIN].">
+
+  <link rel="canonical" href="https://[DOMEIN]/privacy/">
+
+  <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="shortcut icon" href="/favicon.ico">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta name="theme-color" content="#635bff">
+
+  <style>
+    :root {
+      --primary: #635bff;
+      --primary-hover: #5046e5;
+      --bg: #ffffff;
+      --text: #0a2540;
+      --text-muted: #525f7f;
+      --border: #e6ebf1;
+      --max-width: 720px;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Inter", system-ui, sans-serif;
+      font-size: 18px;
+      line-height: 1.6;
+      color: var(--text);
+      background: var(--bg);
+      -webkit-font-smoothing: antialiased;
+    }
+    main {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 4rem 1.5rem 2rem;
+    }
+    @media (min-width: 720px) {
+      main { padding: 6rem 2rem 3rem; }
+    }
+    h1 {
+      font-size: clamp(2rem, 5vw, 3rem);
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      margin: 0 0 1rem;
+      color: var(--text);
+      font-weight: 700;
+    }
+    h2 {
+      font-size: clamp(1.25rem, 2.5vw, 1.5rem);
+      line-height: 1.2;
+      letter-spacing: -0.01em;
+      margin: 3rem 0 1rem;
+      color: var(--text);
+      font-weight: 600;
+    }
+    p { margin: 0 0 1rem; }
+    a {
+      color: var(--primary);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      transition: color 150ms ease;
+    }
+    a:hover { color: var(--primary-hover); }
+    .last-updated {
+      font-size: 15px;
+      color: var(--text-muted);
+      margin-top: 3rem;
+    }
+    footer {
+      max-width: var(--max-width);
+      margin: 4rem auto 2rem;
+      padding: 2rem 1.5rem 0;
+      border-top: 1px solid var(--border);
+      font-size: 15px;
+      color: var(--text-muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      align-items: baseline;
+    }
+    footer a { color: var(--text-muted); }
+    footer a:hover { color: var(--primary-hover); }
+    .footer-sep {
+      color: var(--border);
+    }
+  </style>
+</head>
+<body>
+  <main>
+
+    <h1>Privacy</h1>
+    <p>Deze website wordt beheerd door [BEDRIJF_LEGAL] (KvK [KVK_NUMMER]).</p>
+
+    <h2>Welke gegevens verwerken wij</h2>
+    <p>Deze site gebruikt geen analytics, plaatst geen cookies en slaat geen persoonsgegevens op die te herleiden zijn naar individuele bezoekers.</p>
+    <p>Als je via <a href="mailto:[EMAIL_PRIMARY]">[EMAIL_PRIMARY]</a> contact opneemt, bewaren wij je e-mail in onze inbox totdat het contact is afgehandeld.</p>
+
+    <h2>Externe links</h2>
+    <p>Deze site verwijst naar onder andere LinkedIn en GitHub. Op die diensten zijn hun eigen privacy-voorwaarden van toepassing.</p>
+
+    <h2>Contact</h2>
+    <p>Voor vragen over privacy: <a href="mailto:[EMAIL_PRIMARY]">[EMAIL_PRIMARY]</a>.</p>
+
+    <p class="last-updated">Laatst bijgewerkt: [DATE_MODIFIED].</p>
+
+  </main>
+
+  <footer>
+    <a href="../">Terug naar [DOMEIN]</a>
+    <!-- CREDIT_START -->
+    <span class="footer-sep">,</span>
+    <a href="https://github.com/nielspoelsma/personal-entity-hub-template" rel="nofollow">Built with this template</a>
+    <!-- CREDIT_END -->
+  </footer>
+</body>
+</html>

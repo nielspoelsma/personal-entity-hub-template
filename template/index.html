@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>[NAAM]</title>
+  <meta name="description" content="[BESCHRIJVING]">
+
+  <meta property="og:type" content="profile">
+  <meta property="og:title" content="[NAAM]">
+  <meta property="og:description" content="[BESCHRIJVING]">
+  <meta property="og:url" content="https://[DOMEIN]/">
+  <meta property="profile:first_name" content="[VOORNAAM]">
+  <meta property="profile:last_name" content="[ACHTERNAAM]">
+
+  <meta name="twitter:card" content="summary">
+
+  <link rel="canonical" href="https://[DOMEIN]/">
+
+  <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="shortcut icon" href="/favicon.ico">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-title" content="[NAAM]">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta name="theme-color" content="#635bff">
+
+  <style>
+    :root {
+      --primary: #635bff;
+      --primary-hover: #5046e5;
+      --primary-tint: rgba(99, 91, 255, 0.1);
+      --bg: #ffffff;
+      --text: #0a2540;
+      --text-muted: #525f7f;
+      --border: #e6ebf1;
+      --inprogress: #c2410c;
+      --inprogress-tint: rgba(234, 88, 12, 0.1);
+      --todo: #b45309;
+      --todo-bg: #fef3c7;
+      --radius: 12px;
+      --radius-pill: 999px;
+      --max-width: 1140px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html { -webkit-text-size-adjust: 100%; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Inter", system-ui, sans-serif;
+      font-size: 18px;
+      line-height: 1.6;
+      color: var(--text);
+      background: var(--bg);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    main {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 4rem 1.5rem 2rem;
+    }
+
+    @media (min-width: 720px) {
+      main { padding: 6rem 2rem 3rem; }
+    }
+
+    h1 {
+      font-size: clamp(2.5rem, 6vw, 4rem);
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      margin: 0 0 1.25rem;
+      color: var(--text);
+      font-weight: 700;
+    }
+
+    h2 {
+      font-size: clamp(1.5rem, 3vw, 2rem);
+      line-height: 1.2;
+      letter-spacing: -0.01em;
+      margin: 3rem 0 1.5rem;
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    @media (min-width: 720px) {
+      h2 { margin: 6rem 0 2rem; }
+    }
+
+    h3 { margin: 0; }
+
+    p { margin: 0 0 1rem; }
+
+    a {
+      color: var(--primary);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      transition: color 150ms ease;
+    }
+    a:hover { color: var(--primary-hover); }
+    a:focus-visible {
+      outline: 2px solid var(--primary);
+      outline-offset: 3px;
+      border-radius: 2px;
+    }
+
+    .todo {
+      background: var(--todo-bg);
+      color: var(--todo);
+      padding: 0.125rem 0.375rem;
+      border-radius: 4px;
+      font-size: 0.9em;
+      font-weight: 500;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2rem;
+      align-items: center;
+    }
+    .hero h1 { margin-bottom: 1.5rem; }
+    .hero-portrait {
+      width: 180px;
+      height: 180px;
+      border-radius: var(--radius);
+      object-fit: cover;
+      display: block;
+    }
+    .hero-tagline {
+      font-size: clamp(1.125rem, 2vw, 1.375rem);
+      margin: 0 0 0.5rem;
+      color: var(--text);
+      font-weight: 400;
+    }
+    @media (min-width: 720px) {
+      .hero {
+        grid-template-columns: 1fr auto;
+        gap: 5rem;
+      }
+      .hero > div { order: 1; }
+      .hero-portrait {
+        order: 2;
+        width: 280px;
+        height: 280px;
+      }
+    }
+
+    .profiles {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem 2rem;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .profiles li { margin: 0; }
+
+    .projects {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    @media (min-width: 720px) {
+      .projects {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1.5rem;
+      }
+    }
+    @media (min-width: 960px) {
+      .projects { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    .project {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.75rem;
+      background: var(--bg);
+      display: flex;
+      flex-direction: column;
+      transition: border-color 150ms ease;
+    }
+    .project:hover { border-color: var(--primary); }
+
+    .project-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.5rem 1rem;
+      margin-bottom: 0.75rem;
+      flex-wrap: wrap;
+    }
+    .project-name {
+      font-size: 1.125rem;
+      font-weight: 600;
+      margin: 0;
+      color: var(--text);
+      letter-spacing: -0.005em;
+    }
+    .project-name a { color: inherit; text-decoration: none; }
+    .project-name a:hover {
+      color: var(--primary);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    .project-period {
+      font-size: 15px;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .project-status {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 0.25rem 0.625rem;
+      border-radius: var(--radius-pill);
+      background: var(--border);
+      color: var(--text-muted);
+      margin-bottom: 1rem;
+      align-self: flex-start;
+    }
+    .project-status--active {
+      background: var(--primary-tint);
+      color: var(--primary);
+    }
+    .project-status--inprogress {
+      background: var(--inprogress-tint);
+      color: var(--inprogress);
+    }
+    .project-status--offline,
+    .project-status--inactive {
+      background: var(--border);
+      color: var(--text-muted);
+    }
+
+    .project-group-heading {
+      font-size: 1.25rem;
+      font-weight: 600;
+      letter-spacing: -0.005em;
+      margin: 2.5rem 0 1.25rem;
+      color: var(--text);
+    }
+    h2 + .project-group-heading { margin-top: 0.5rem; }
+
+    .project-description {
+      margin: 0 0 0.75rem;
+      font-size: 16px;
+    }
+    .project-kpis {
+      margin: 0;
+      padding-left: 1.25rem;
+      font-size: 15px;
+      color: var(--text-muted);
+    }
+    .project-kpis li { margin-bottom: 0.25rem; }
+
+    .contact-business {
+      font-size: 15px;
+      color: var(--text-muted);
+      margin-top: 1.5rem;
+      line-height: 1.6;
+    }
+
+    footer {
+      max-width: var(--max-width);
+      margin: 4rem auto 2rem;
+      padding: 2rem 1.5rem 0;
+      border-top: 1px solid var(--border);
+      font-size: 15px;
+      color: var(--text-muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      justify-content: space-between;
+    }
+    footer a { color: var(--text-muted); }
+    footer a:hover { color: var(--primary-hover); }
+    .footer-meta {
+      display: flex;
+      gap: 0.75rem;
+      align-items: baseline;
+    }
+    .footer-sep {
+      color: var(--border);
+    }
+
+    @media (min-width: 720px) {
+      footer {
+        padding: 2rem 2rem 0;
+        margin-top: 6rem;
+      }
+    }
+  </style>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://[DOMEIN]/#website",
+        "url": "https://[DOMEIN]/",
+        "name": "[NAAM]",
+        "description": "[BESCHRIJVING]",
+        "publisher": { "@id": "https://[DOMEIN]/#person" },
+        "inLanguage": "nl-NL"
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://[DOMEIN]/#webpage",
+        "url": "https://[DOMEIN]/",
+        "name": "[NAAM]",
+        "isPartOf": { "@id": "https://[DOMEIN]/#website" },
+        "about": { "@id": "https://[DOMEIN]/#person" },
+        "primaryImageOfPage": {
+          "@type": "ImageObject",
+          "url": "https://[DOMEIN]/img/[FOTO_BESTAND]",
+          "width": 800,
+          "height": 800
+        },
+        "datePublished": "[DATE_PUBLISHED]",
+        "dateModified": "[DATE_MODIFIED]",
+        "inLanguage": "nl-NL"
+      },
+      {
+        "@type": "Person",
+        "@id": "https://[DOMEIN]/#person",
+        "name": "[NAAM]",
+        "givenName": "[VOORNAAM]",
+        "familyName": "[ACHTERNAAM]",
+        "url": "https://[DOMEIN]/",
+        "image": {
+          "@type": "ImageObject",
+          "url": "https://[DOMEIN]/img/[FOTO_BESTAND]",
+          "width": 800,
+          "height": 800
+        },
+        "description": "[BESCHRIJVING]",
+        "jobTitle": "[JOBTITLE]",
+        "email": "[EMAIL_PRIMARY]",
+        "worksFor": { "@id": "https://[DOMEIN]/#bedrijf" },
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "[STAD]",
+          "addressCountry": "[LAND_CODE]"
+        },
+        "sameAs": [
+          "[LINKEDIN_URL]",
+          "[GITHUB_URL]"
+        ]
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://[DOMEIN]/#bedrijf",
+        "name": "[BEDRIJF_NAAM]",
+        "legalName": "[BEDRIJF_LEGAL]",
+        "identifier": {
+          "@type": "PropertyValue",
+          "propertyID": "KVK",
+          "value": "[KVK_NUMMER]"
+        },
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "[STAD]",
+          "addressCountry": "[LAND_CODE]"
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <main>
+
+    <section class="hero" aria-label="Introductie">
+      <img class="hero-portrait"
+           src="img/portret-placeholder.svg"
+           alt="Portret van [NAAM]"
+           width="800"
+           height="800">
+      <div>
+        <h1>[NAAM]</h1>
+        <p class="hero-tagline">[TAGLINE]</p>
+      </div>
+    </section>
+
+    <section aria-labelledby="bio-heading">
+      <h2 id="bio-heading">Over mij</h2>
+      <p><span class="todo">TODO</span> Vervang deze paragraaf. Schrijf 1 alinea in eerste persoon over wat je nu doet. Open met de belangrijkste activiteit, dan concrete getallen of jaartallen die jouw betrokkenheid staven. Vermijd vage termen als "specialist", "expert" of "gepassioneerd".</p>
+      <p><span class="todo">TODO</span> Vervang deze paragraaf. Beschrijf hoe je hier gekomen bent, opleiding, eerdere stappen, een rode draad door je carriere.</p>
+      <p><span class="todo">TODO</span> Optionele paragraaf. Vertel wat je technisch doet, welke tools je gebruikt, en hoe je werkt.</p>
+      <p><span class="todo">TODO</span> Optionele paragraaf. Waar werk je nu naartoe? Wat maakt je werk uniek of welke positie zoek je op?</p>
+    </section>
+
+    <section aria-labelledby="profiles-heading">
+      <h2 id="profiles-heading">Waar te vinden</h2>
+      <ul class="profiles">
+        <li><a href="[LINKEDIN_URL]" rel="me">LinkedIn</a></li>
+        <li><a href="[GITHUB_URL]" rel="me">GitHub</a></li>
+        <!-- Voeg toe wat van toepassing is: Vimeo, Mastodon, bedrijfssite, etc. -->
+      </ul>
+    </section>
+
+    <section aria-labelledby="projects-heading">
+      <h2 id="projects-heading">Projecten</h2>
+
+      <ul class="projects">
+        <li class="project">
+          <div class="project-head">
+            <h3 class="project-name"><a href="https://www.example.com/"><span class="todo">TODO</span> Projectnaam</a></h3>
+            <span class="project-period"><span class="todo">TODO</span> JAAR-heden</span>
+          </div>
+          <span class="project-status project-status--active">Actief</span>
+          <p class="project-description"><span class="todo">TODO</span> Beschrijving in 1 tot 2 zinnen. Wees concreet over jouw rol en de impact.</p>
+          <ul class="project-kpis">
+            <li><span class="todo">TODO</span> Concrete KPI of metriek</li>
+            <li><span class="todo">TODO</span> Tweede KPI (verwijder regel als niet relevant)</li>
+          </ul>
+        </li>
+        <!--
+          Dupliceer dit <li class="project">-blok per project.
+          Status-opties:
+            project-status--active        actief, paars
+            project-status--inprogress    in ontwikkeling, oranje
+            project-status--inactive      niet meer actief beheerd, grijs
+            project-status--offline       niet meer online, grijs
+          KPI's zijn optioneel, verwijder de <ul> als je ze niet hebt.
+        -->
+      </ul>
+    </section>
+
+    <section aria-labelledby="approach-heading">
+      <h2 id="approach-heading">Werkwijze</h2>
+      <p><span class="todo">TODO</span> Vervang deze paragraaf. Beschrijf in 1 tot 2 zinnen hoe je begint aan een nieuw probleem, welke principes je volgt.</p>
+      <p><span class="todo">TODO</span> Optionele paragraaf met concrete voorbeelden van hoe je werkwijze in de praktijk uitziet.</p>
+      <p>Wat ik niet doe: <span class="todo">TODO</span> vervang door 1 of 2 concrete dingen die je bewust niet doet. Dit is je eerlijkheidsregel, hier scheidt zich het kaf van het koren.</p>
+    </section>
+
+    <section aria-labelledby="contact-heading">
+      <h2 id="contact-heading">Contact</h2>
+
+      <h3 class="project-group-heading">E-mail</h3>
+      <p>
+        <a href="mailto:[EMAIL_PRIMARY]">[EMAIL_PRIMARY]</a>
+      </p>
+
+      <h3 class="project-group-heading">Bedrijfsgegevens</h3>
+      <p class="contact-business">
+        [BEDRIJF_LEGAL], gevestigd te [STAD]<br>
+        KvK [KVK_NUMMER]
+      </p>
+    </section>
+
+  </main>
+
+  <footer>
+    <span>&copy; [JAAR] [NAAM] / [BEDRIJF_LEGAL]</span>
+    <span class="footer-meta">
+      <a href="privacy/">Privacy</a>
+      <!-- CREDIT_START -->
+      <span class="footer-sep">,</span>
+      <a href="https://github.com/nielspoelsma/personal-entity-hub-template" rel="nofollow">Built with this template</a>
+      <!-- CREDIT_END -->
+    </span>
+  </footer>
+</body>
+</html>
